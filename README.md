@@ -1,6 +1,6 @@
 # Apex Dental · Local intent classification
 
-[Open the live clinic](https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=studio) · [Try the assistant](https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=studio&chat=1)
+[Open the live clinic](https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=horizon) · [Try the assistant](https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=horizon&chat=1)
 
 An interactive front desk for a fictional clinic. Ask **“Can I park nearby?”** to see the assistant match a location question without the original location keywords. Try **“Move my booking to Tuesday”** to see a policy rule resolve a close decision.
 
@@ -38,3 +38,7 @@ All four development misses were abstentions. For example, “Any evening visits
 English only. One topic per message. The assistant can misunderstand negation and combinations of requests. It cannot provide medical care, contact a clinic or schedule a real visit.
 
 The demo uses an AI-generated portrait, a fictional clinic address and illustrative prices in SAR. The portrait does not represent a patient.
+
+## Interaction design
+
+The treatment selector shares a single WebP sprite across desktop and mobile. A weekday switcher highlights Riyadh's current day and shows the sample opening hours. The booking indicator reads the state of the existing conversation. The portrait and four treatment illustrations are AI-generated concept artwork.

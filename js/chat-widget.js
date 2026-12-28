@@ -141,6 +141,16 @@ export class ChatWidget {
 
       const reply = this.engine.processMessage(text);
       this.appendMessage(reply, "bot");
+      const progress = document.querySelector(".booking");
+      const step = ["COLLECTING_NAME", "COLLECTING_CONTACT", "COLLECTING_TIME"].indexOf(this.engine.state);
+      const done = reply.startsWith("Demo complete.");
+      progress.hidden = step < 0 && !done;
+      if (!progress.hidden) {
+        document.querySelector("#step").textContent = done ? "Practice complete · No appointment booked" :
+          "Step " + (step + 1) + " of 3 · " + ["Sample name", "Sample contact", "Preferred time"][step];
+        progress.querySelectorAll("i").forEach((bar, i) => bar.classList.toggle("filled", done || i <= step));
+        this.scrollToLatest();
+      }
       const examples = {
         COLLECTING_NAME: "Sam Example",
         COLLECTING_CONTACT: "sam@example.com",

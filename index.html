@@ -6,8 +6,8 @@
   <title>Apex Dental Care · Riyadh | Interactive demo</title>
   <meta name="description" content="Explore a fictional dental clinic with a browser-based appointment assistant, sample service fees and weekly hours.">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="css/style.css?v=studio">
-  <link rel="stylesheet" href="css/chatbot.css?v=studio">
+  <link rel="stylesheet" href="css/style.css?v=horizon">
+  <link rel="stylesheet" href="css/chatbot.css?v=horizon">
   <link rel="preload" as="image" href="assets/portrait.webp">
 </head>
 <body>
@@ -16,45 +16,57 @@
   <nav aria-label="Main">
     <a class="brand" href="#main"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M4 31 15 9Q20 -1 25 9L36 31M10 25Q20 42 30 25"/></svg>Apex Dental</a>
     <div class="navlinks"><a href="#care">Treatments</a><a href="#visit">Plan a visit</a><a href="#questions">FAQs</a></div>
-    <button class="pill" data-chat-trigger>Ask Apex <span>↗</span></button>
+    <button class="pill" data-chat-trigger>Ask Apex <span><svg class="out" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></span></button>
   </nav>
   <main id="main">
     <section class="hero">
       <div class="intro">
         <div class="kicker"><i></i> Riyadh · Concept clinic</div>
         <h1>Good care.<br>Easy <em>smiles.<svg viewBox="0 0 270 33" aria-hidden="true"><path d="M6 9Q116 43 258 6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></em></h1>
-        <p>Explore treatments, check fees and plan your visit in one conversation with our dental assistant.</p>
-        <div class="tools"><button class="pill" data-chat-trigger="I want to book an appointment">Try a booking <span>↗</span></button><a href="#care">See fees ↓</a></div>
+        <p>Compare treatment fees and find a time that works for you. Ask Apex to guide you through a practice booking.</p>
+        <div class="tools"><button class="pill" data-chat-trigger="I want to book an appointment">Try a booking <span><svg class="out" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></span></button><a href="#care">See fees ↓</a></div>
         <small>Interactive demo only. No real appointments.</small>
       </div>
       <figure>
+        <div class="arch">
         <img src="assets/portrait.webp" alt="A woman smiling in warm sunlight" fetchpriority="high" width="1122" height="1402">
+        </div>
+        <div class="orbit" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 1 Q50 50 99 50 Q50 50 50 99 Q50 50 1 50 Q50 50 50 1"/></svg></div>
+        <button class="sample" data-chat-trigger="What are your office hours?"><span class="sample-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span><span>When can I visit?<small>Check clinic hours →</small></span></button>
         <div class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circle" d="M60,60m-44,0a44,44 0 1,1 88,0a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circle" textLength="275">APEX DENTAL • RIYADH • APEX DENTAL • RIYADH • </textPath></text></svg><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M4 31 15 9Q20 -1 25 9L36 31M10 25Q20 42 30 25"/></svg></div>
       </figure>
     </section>
     <section id="care" class="pad reveal">
       <div class="kicker">01 &nbsp; / &nbsp; Treatments</div>
       <div class="pair"><h2>Care, <em>clearly priced.</em></h2><p>Sample fees in Saudi riyals. Select a treatment for details.</p></div>
-      <div class="rows">
-      <details><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 18Q2 7 11 9Q16 11 21 9Q30 7 26 18L23 27Q21 31 19 26L17 20Q16 18 15 20L13 26Q11 31 9 27Z"/></svg>Checkup & cleaning<span>300 SAR</span></summary><p>Includes a routine examination, cleaning and digital X-rays.</p></details>
-<details><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M15 4Q15 16 4 16Q15 16 15 28Q15 16 26 16Q15 16 15 4ZM25 3V10M21.5 6.5H28.5"/></svg>Teeth whitening<span>940 SAR</span></summary><p>One in-clinic whitening session. Ask the assistant to try the booking process.</p></details>
-<details><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 14V10Q7 6 11 6H21Q25 6 25 10V14ZM12 17L14 28H18L20 17M10 21L22 19M11 25L21 23"/></svg>Dental implants<span>From 4,500 SAR</span></summary><p>Sample starting fee per tooth. The demo does not assess suitability.</p></details>
-<details><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 9Q16 15 28 9V18Q16 28 4 18ZM10 12V21M16 13V23M22 12V21"/></svg>Clear aligners<span>7,500–13,125 SAR</span></summary><p>The sample range covers different treatment plans. An initial consultation is required.</p></details>
+      <div class="showroom">
+        <div class="piece" aria-hidden="true">
+          <div class="product"></div>
+          <div class="edition">01 / 04</div>
+        </div>
+        <div class="rows">
+      <details name="treatment" open><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 18Q2 7 11 9Q16 11 21 9Q30 7 26 18L23 27Q21 31 19 26L17 20Q16 18 15 20L13 26Q11 31 9 27Z"/></svg>Checkup & cleaning<span>300 SAR</span></summary><p>Includes a routine examination, cleaning and digital X-rays.</p></details>
+<details name="treatment"><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M15 4Q15 16 4 16Q15 16 15 28Q15 16 26 16Q15 16 15 4ZM25 3V10M21.5 6.5H28.5"/></svg>Teeth whitening<span>940 SAR</span></summary><p>One in-clinic whitening session. Ask the assistant to try the booking process.</p></details>
+<details name="treatment"><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 14V10Q7 6 11 6H21Q25 6 25 10V14ZM12 17L14 28H18L20 17M10 21L22 19M11 25L21 23"/></svg>Dental implants<span>From 4,500 SAR</span></summary><p>Sample starting fee per tooth. The demo does not assess suitability.</p></details>
+<details name="treatment"><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 9Q16 15 28 9V18Q16 28 4 18ZM10 12V21M16 13V23M22 12V21"/></svg>Clear aligners<span>7,500–13,125 SAR</span></summary><p>The sample range covers different treatment plans. An initial consultation is required.</p></details>
+        </div>
       </div>
     </section>
     <section id="visit" class="split reveal">
       <div><div class="kicker">02 &nbsp; / &nbsp; Visit</div><h2>Find a <em>time.</em></h2>
       <p>104 King Fahd Road, Suite 300<br>Riyadh · Sample location</p>
-      <button class="pill" data-chat-trigger="I want to book an appointment">Practice booking <span>↗</span></button></div>
-      <div class="hours"><strong>Clinic hours</strong><div>Sunday – Thursday <span>9 am – 8 pm</span></div><div>Friday <span>Closed</span></div><div>Saturday <span>10 am – 4 pm</span></div><small>Riyadh local time · UTC+3</small></div>
+      <button class="pill" data-chat-trigger="I want to book an appointment">Practice booking <span><svg class="out" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></span></button></div>
+      <div class="hours"><strong>Clinic hours</strong>
+      <div class="days" role="group" aria-label="Choose a day"></div>
+      <div class="slot" role="status"></div><div>Sunday – Thursday <span>9 am – 8 pm</span></div><div>Friday <span>Closed</span></div><div>Saturday <span>10 am – 4 pm</span></div><small>Riyadh local time · UTC+3</small></div>
     </section>
     <section class="pad reveal" id="questions">
       <div class="kicker">03 &nbsp; / &nbsp; FAQs</div>
       <div class="pair"><h2>Ask <em>Apex.</em></h2><p>Choose a question to see the assistant in action. The conversation stays in your browser.</p></div>
-      <div class="questions"><button data-chat-trigger="Can I park nearby?">Can I park nearby? <span>↗</span></button><button data-chat-trigger="Do you take insurance?">Do you take insurance? <span>↗</span></button><button data-chat-trigger="Can I reschedule?">Can I reschedule? <span>↗</span></button></div>
+      <div class="questions"><button data-chat-trigger="Can I park nearby?">Can I park nearby? <span><svg class="out" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></span></button><button data-chat-trigger="Do you take insurance?">Do you take insurance? <span><svg class="out" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></span></button><button data-chat-trigger="Can I reschedule?">Can I reschedule? <span><svg class="out" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></span></button></div>
     </section>
   </main>
-  <footer><a class="brand" href="#main"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M4 31 15 9Q20 -1 25 9L36 31M10 25Q20 42 30 25"/></svg>Apex Dental</a><a href="https://abdulrehman-syed.github.io/portfolio/">A demo by Abdulrehman Syed ↗</a><a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot">Source code ↗</a></footer>
+  <footer><a class="brand" href="#main"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M4 31 15 9Q20 -1 25 9L36 31M10 25Q20 42 30 25"/></svg>Apex Dental</a><a href="https://abdulrehman-syed.github.io/portfolio/?v=horizon">A demo by Abdulrehman Syed <svg class="out" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a><a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot">Source code <svg class="out" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M3 3H17V17"/></svg></a></footer>
 </div>
 
     <button
@@ -140,6 +152,9 @@
         </button>
       </header>
 
+      <div class="booking" hidden>
+        <strong id="step" role="status"></strong><div aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
       <div
         class="chat-thread"
         id="chatThread"
@@ -204,6 +219,6 @@
       </form>
     </section>
 
-    <script type="module" src="js/main.js?v=studio"></script>
+    <script type="module" src="js/main.js?v=horizon"></script>
   </body>
 </html>
