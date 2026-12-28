@@ -6,6 +6,8 @@
 
 import { CLINIC_KNOWLEDGE_BASE } from "./knowledge-base.js";
 
+import { classify } from "./intent.js";
+
 const BOT_STATES = Object.freeze({
   IDLE: "IDLE",
   COLLECTING_NAME: "COLLECTING_NAME",
@@ -20,16 +22,6 @@ export class ChatbotEngine {
       name: "",
       contact: "",
     };
-    // "visit" is deliberately excluded: "visiting hours" is an hours
-    // question, and would otherwise hijack the booking funnel.
-    this.bookingTriggers = [
-      "book",
-      "appointment",
-      "schedule",
-      "reserve",
-      "slot",
-      "consultation",
-    ];
   }
 
   /**
@@ -54,17 +46,23 @@ export class ChatbotEngine {
       return this.handleLeadCaptureFlow(rawInput.trim());
     }
 
-    // 2. Check if the user wants to start booking an appointment
-    if (/\b(cancel|reschedule|cancellation|refund)\b/.test(cleanText)) {
-      return CLINIC_KNOWLEDGE_BASE.topics.find(t => t.id === "cancellation").answer;
+    // Keep policy overrides separate from statistical classification.
+    let { intent } = classify(cleanText);
+    if (/\b(urgent|emergency|bleeding|pain|toothache|swelling|trauma)\b/.test(cleanText)) {
+      intent = "emergency";
+    } else if (/\b(cancel|reschedule|cancellation|refund|postpone)\b/.test(cleanText) ||
+               /\b(move|change|switch)\b.*\b(appointment|booking|slot)\b/.test(cleanText)) {
+      intent = "cancellation";
+    } else if (/^(i need an |i want an |an )?appointment$/.test(cleanText)) {
+      intent = "booking";
     }
-    if (this.isBookingIntent(cleanText)) {
+    if (intent === "booking" && !/\b(no|don't|don t|not|never)\b/.test(cleanText)) {
       this.state = BOT_STATES.COLLECTING_NAME;
       return "Demo only. Use fictional details. Enter a sample name, or type cancel to stop.";
     }
 
-    // 3. Otherwise, perform FAQ matching
-    return this.retrieveFromKnowledgeBase(cleanText);
+    return CLINIC_KNOWLEDGE_BASE.topics.find(topic => topic.id === intent)?.answer
+      ?? CLINIC_KNOWLEDGE_BASE.fallbackResponse;
   }
 
   /**
@@ -101,43 +99,6 @@ export class ChatbotEngine {
         this.resetBookingState();
         return CLINIC_KNOWLEDGE_BASE.fallbackResponse;
     }
-  }
-
-  /**
-   * Scores each topic in the Knowledge Base against the user's message
-   */
-  retrieveFromKnowledgeBase(cleanText) {
-    let bestTopic = null;
-    let highestScore = 0;
-
-    for (const topic of CLINIC_KNOWLEDGE_BASE.topics) {
-      let currentScore = 0;
-
-      for (const keyword of topic.keywords) {
-        if (` ${cleanText} `.includes(` ${keyword} `)) {
-          currentScore += 1;
-        }
-      }
-
-      if (currentScore > highestScore) {
-        highestScore = currentScore;
-        bestTopic = topic;
-      }
-    }
-
-    // Return the matched answer, or the strict guardrail fallback if score is 0
-    if (bestTopic && highestScore > 0) {
-      return bestTopic.answer;
-    }
-
-    return CLINIC_KNOWLEDGE_BASE.fallbackResponse;
-  }
-
-  /**
-   * Helper: Checks if user message contains booking keywords
-   */
-  isBookingIntent(cleanText) {
-    return this.bookingTriggers.some((trigger) => ` ${cleanText} `.includes(` ${trigger} `));
   }
 
   /**
