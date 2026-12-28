@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Apex Dental Care — Family & Cosmetic Dentistry in Riyadh</title>
+    <title>Apex Dental Care — Fictional clinic demo</title>
     <meta
       name="description"
       content="Comprehensive preventive, cosmetic and emergency dental care on King Fahd Road, Riyadh. Digital imaging, direct insurance billing and same-day emergency triage."
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/chatbot.css" />
   </head>
   <body>
+    <div style="position:fixed;bottom:10px;left:10px;z-index:40;background:#102f38;color:white;font:12px system-ui;padding:7px 12px;border-radius:9px;pointer-events:none">Fictional clinic · Demo only</div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Navigation -->
@@ -32,20 +33,20 @@
       </a>
 
       <div class="nav-actions">
-        <a href="tel:+966110001234" class="nav-phone">
+        <a href="#chatLauncher" data-chat-trigger="What are your office hours?" class="nav-phone">
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
             <path
               d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 1.9z"
               fill="currentColor"
             />
           </svg>
-          <span>+966 11 000 1234</span>
+          <span>Clinic demo</span>
         </a>
         <button
           class="btn btn-primary"
           data-chat-trigger="I want to book an appointment"
         >
-          Book online
+          Try booking
         </button>
       </div>
     </header>
@@ -212,8 +213,8 @@
               >
                 Book with the assistant
               </button>
-              <a class="btn btn-ghost" href="tel:+966110001234"
-                >Call reception</a
+              <a class="btn btn-ghost" href="#chatLauncher" data-chat-trigger="What are your office hours?"
+                >Check hours</a
               >
             </div>
           </div>
@@ -268,7 +269,7 @@
         <span class="footer-brand">Apex Dental Care</span>
         <span class="footer-meta">
           104 King Fahd Road, Suite 300, Riyadh ·
-          <a href="tel:+966110001234">+966 11 000 1234</a>
+          <a href="#chatLauncher" data-chat-trigger="What are your office hours?">Clinic demo</a>
         </span>
         <span class="footer-meta footer-copy">© 2026 All rights reserved</span>
       </div>
@@ -366,7 +367,7 @@
         aria-label="Conversation"
       >
         <div class="chat-msg bot">
-          Welcome to Apex Dental Care. Ask me about prices, opening hours,
+          Fictional clinic demo. Use sample details only. Ask me about prices, opening hours,
           insurance or booking a visit.
           <div class="chat-chips">
             <button
