@@ -36,3 +36,18 @@ test("exit clears an in-progress request", () => {
   assert.equal(bot.state, "IDLE");
   assert.equal(bot.leadData.contact, "");
 });
+
+test("a paraphrase without legacy keywords routes to location", () => {
+  assert.match(new ChatbotEngine().processMessage("Can I park nearby?"), /parking/i);
+});
+test("moving a booking goes to policy even with a low margin", () => {
+  assert.match(new ChatbotEngine().processMessage("Move my booking to Tuesday"), /rescheduled/);
+});
+test("negation does not start a booking", () => {
+  const bot = new ChatbotEngine();
+  bot.processMessage("I don't want to book");
+  assert.equal(bot.state, "IDLE");
+});
+test("urgent language takes priority over a new booking", () => {
+  assert.match(new ChatbotEngine().processMessage("Book an urgent slot"), /fictional/);
+});
