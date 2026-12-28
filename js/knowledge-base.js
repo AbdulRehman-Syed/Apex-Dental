@@ -37,7 +37,7 @@ export const CLINIC_KNOWLEDGE_BASE = Object.freeze({
         "ache",
       ],
       answer:
-        "For severe pain or dental emergencies, our 24/7 emergency hotline is +966 11 000 1234. Same-day emergency walk-ins are prioritized during clinic hours.",
+        "This fictional clinic cannot handle urgent requests. Contact a real local emergency service for urgent help.",
     },
     {
       id: "pricing",
@@ -103,5 +103,5 @@ export const CLINIC_KNOWLEDGE_BASE = Object.freeze({
 
   // Deterministic fallback when user intent is outside verified docs
   fallbackResponse:
-    "I don't have verified details on that in my clinic records. Would you like me to connect you with our front desk staff, or help you schedule a consultation?",
+    "I could not match that request. Try asking about opening hours, pricing, insurance or location.",
 });
