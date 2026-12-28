@@ -1,6 +1,6 @@
 # Apex Dental · Local intent classification
 
-[Open the live clinic](https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=horizon) · [Try the assistant](https://abdulrehman-syed.github.io/apex-ai-chatbot/?v=horizon&chat=1)
+[Open the live clinic](https://abdulrehman-syed.github.io/Apex-Dental/) · [Try the assistant](https://abdulrehman-syed.github.io/Apex-Dental/?chat=1)
 
 An interactive front desk for a fictional clinic. Ask **“Can I park nearby?”** to see the assistant match a location question without the original location keywords. Try **“Move my booking to Tuesday”** to see a policy rule resolve a close decision.
 

@@ -3,7 +3,7 @@
  */
 
 export const CLINIC_KNOWLEDGE_BASE = Object.freeze({
-  clinicName: "Apex Dental Care",
+  clinicName: "Apex Dental",
   address: "104 King Fahd Road, Suite 300, Riyadh",
 
   // Knowledge topics indexed for retrieval
