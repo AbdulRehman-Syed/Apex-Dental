@@ -1,24 +1,23 @@
-# Apex Dental Care — AI Virtual Assistant & Lead Capture Demo
+# Apex Dental | Appointment assistant
 
-A production-ready, zero-hallucination conversational agent and lead-generation widget built for healthcare and local service businesses.
+A browser-based demo for a dental front desk. Visitors can check prices and opening hours, ask about insurance, or walk through a mock appointment request.
 
-## Core Architecture & Features
+**Try it locally** with Node.js 24 and Python 3. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000. Run `node --test tests/router.test.mjs` for the regression suite.
 
-- **Deterministic RAG (Retrieval-Augmented Generation) Guardrails:** Separates the verified clinic knowledge base (`js/knowledge-base.js`) from the conversational engine. Answers strictly from documented clinic pricing, hours, and policies—eliminating false claims.
-- **Finite State Machine (FSM) Lead Funnel:** Tracks multi-turn conversation states (`IDLE` -> `COLLECTING_NAME` -> `COLLECTING_CONTACT` -> `COLLECTING_TIME`) with built-in input validation for email and phone formats.
-- **Relevance-Scored Intent Matching:** Normalizes user inputs and scores multi-keyword queries to deliver the most accurate response.
-- **Zero External Dependencies:** Lightweight, modular ES6 JavaScript and CSS architecture that embeds into any CMS (WordPress, Shopify, Webflow, or custom HTML) without affecting page load speed.
+## How it works
 
-## Project Structure
+- [Router](js/chatbot-engine.js) scores whole words and phrases against [six clinic topics](js/knowledge-base.js). A cancellation takes precedence over a booking keyword. Unknown questions use a fixed fallback.
+- A state machine steps through name, contact and preferred time. Invalid contact details keep the user on the same step. Typing `cancel` clears the draft.
+- [Chat widget](js/chat-widget.js) handles rendering and keyboard interaction independently of the router.
 
-```text
-apex-ai-chatbot/
-├── index.html              # Responsive dental clinic landing page & widget host
-├── css/
-│   ├── style.css           # Landing page layout and responsive styles
-│   └── chatbot.css         # Floating launcher, widget modal, and typing animations
-└── js/
-    ├── knowledge-base.js   # Immutable clinic source-of-truth data (Object.freeze)
-    ├── chatbot-engine.js   # FSM state management, validation, and retrieval scoring
-    └── main.js             # DOM controller and event delegation
-```
+## Try these scenarios
+
+| Input | Expected result |
+| --- | --- |
+| What are your visiting hours? | Weekly schedule |
+| Cancel my appointment | Cancellation policy |
+| Book → Sam Example → sam@example.com → Monday morning | Demo confirmation and state reset |
+
+## Scope
+
+Use fictional information only. Chat messages stay visible until refresh. The widget has no scheduling backend, model inference or live clinic connection. All clinic information is illustrative.
