@@ -1,23 +1,36 @@
-# Apex Dental | Appointment assistant
+# Apex Dental · Local intent classification
 
-A browser-based demo for a dental front desk. Visitors can check prices and opening hours, ask about insurance, or walk through a mock appointment request.
+An interactive front desk for a fictional clinic. Ask **“Can I park nearby?”** to see the assistant match a location question without the original location keywords. Try **“Move my booking to Tuesday”** to see a policy rule resolve a close decision.
 
-**Try it locally** with Node.js 24 and Python 3. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000. Run `node --test tests/router.test.mjs` for the regression suite.
+## Run
 
-## How it works
+Use Python 3 to serve the repository with `python3 -m http.server 8000`. Open http://localhost:8000 and select the chat bubble. Use fictional details only.
 
-- [Router](js/chatbot-engine.js) scores whole words and phrases against [six clinic topics](js/knowledge-base.js). A cancellation takes precedence over a booking keyword. Unknown questions use a fixed fallback.
-- A state machine steps through name, contact and preferred time. Invalid contact details keep the user on the same step. Typing `cancel` clears the draft.
-- [Chat widget](js/chat-widget.js) handles rendering and keyboard interaction independently of the router.
+With Node.js 24, run both checks from the repository root.
 
-## Try these scenarios
+```sh
+node --test tests/router.test.mjs
+node tests/evaluate.mjs
+```
 
-| Input | Expected result |
-| --- | --- |
-| What are your visiting hours? | Weekly schedule |
-| Cancel my appointment | Cancellation policy |
-| Book → Sam Example → sam@example.com → Monday morning | Demo confirmation and state reset |
+## How a message becomes an answer
 
-## Scope
+1. [The classifier](js/intent.js) fits an inverse document frequency index from 66 labeled English phrases when the module loads. It combines whole words with overlapping three-character fragments and ranks seven intents by cosine similarity to their nearest example.
+2. The model abstains if the best score is below 0.44, fewer than three features are available or the margin is under 0.09. Similarity scores are not probabilities.
+3. [The router](js/chatbot-engine.js) applies explicit rules for urgent language, cancellation and booking. A separate state machine collects fictional details during a simulated booking. Typing **cancel** exits.
+4. [The response layer](js/knowledge-base.js) returns fixed text. No external model, backend or appointment system receives the chat. Messages remain on screen until refresh.
 
-Use fictional information only. Chat messages stay visible until refresh. The widget has no scheduling backend, model inference or live clinic connection. All clinic information is illustrative.
+## Evaluation
+
+[Reproduce the comparison](tests/evaluate.mjs) between the previous keyword rules and the raw classifier before application overrides. Exact intent matches include correctly rejected unrelated questions.
+
+| Synthetic prompts | Keyword baseline | Classifier |
+| --- | ---: | ---: |
+| Development set used during tuning | 26/36 | 32/36 |
+| Additional prompts written after tuning | 14/18 | 18/18 |
+
+All four development misses were abstentions. For example, “Any evening visits?” is ambiguous to this model. These small, hand-written examples measure behavior on specific prompts. They do not estimate real-world accuracy. [13 routing tests](tests/router.test.mjs) cover end-to-end engine behavior separately.
+
+## Limitations
+
+English only. One topic per message. The assistant can misunderstand negation and combinations of requests. It cannot provide medical care, contact a clinic or schedule a real visit.
