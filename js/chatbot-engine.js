@@ -1,7 +1,7 @@
 /**
  * js/chatbot-engine.js
  *
- * Stateful Conversational Engine & RAG Retriever.
+ * Appointment state machine and FAQ router.
  */
 
 import { CLINIC_KNOWLEDGE_BASE } from "./knowledge-base.js";
@@ -19,7 +19,6 @@ export class ChatbotEngine {
     this.leadData = {
       name: "",
       contact: "",
-      preferredTime: "",
     };
     // "visit" is deliberately excluded: "visiting hours" is an hours
     // question, and would otherwise hijack the booking funnel.
@@ -56,12 +55,15 @@ export class ChatbotEngine {
     }
 
     // 2. Check if the user wants to start booking an appointment
+    if (/\b(cancel|reschedule|cancellation|refund)\b/.test(cleanText)) {
+      return CLINIC_KNOWLEDGE_BASE.topics.find(t => t.id === "cancellation").answer;
+    }
     if (this.isBookingIntent(cleanText)) {
       this.state = BOT_STATES.COLLECTING_NAME;
-      return "I'd be happy to help you schedule a visit! First, may I have your full name?";
+      return "Demo only. Use fictional details. Enter a sample name, or type cancel to stop.";
     }
 
-    // 3. Otherwise, perform Knowledge Base Retrieval (RAG)
+    // 3. Otherwise, perform FAQ matching
     return this.retrieveFromKnowledgeBase(cleanText);
   }
 
@@ -72,18 +74,18 @@ export class ChatbotEngine {
     switch (this.state) {
       case BOT_STATES.COLLECTING_NAME:
         if (userInput.length < 2) {
-          return "Please enter a valid name so our front desk knows who to expect.";
+          return "Please enter a valid name for the demo.";
         }
         this.leadData.name = userInput;
         this.state = BOT_STATES.COLLECTING_CONTACT;
         return `Thanks, ${this.leadData.name}! What is the best phone number or email address to reach you?`;
 
       case BOT_STATES.COLLECTING_CONTACT:
-        const isEmail = userInput.includes("@");
-        const isPhone = (userInput.match(/\d/g) || []).length >= 7;
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userInput);
+        const isPhone = /^\+?[\d ()-]+$/.test(userInput) && /^\d{7,15}$/.test(userInput.replace(/\D/g, ""));
 
         if (!isEmail && !isPhone) {
-          return "Please provide a valid phone number or email address so we can confirm your appointment.";
+          return "Please provide a valid phone number or email address for this demo.";
         }
 
         this.leadData.contact = userInput;
@@ -91,17 +93,9 @@ export class ChatbotEngine {
         return "Got it. Lastly, what day and time works best for your visit? (e.g., 'Tomorrow afternoon' or 'Monday at 10 AM')";
 
       case BOT_STATES.COLLECTING_TIME:
-        this.leadData.preferredTime = userInput;
-        const summary = `Perfect, ${this.leadData.name}! I've logged your request:\n• Contact: ${this.leadData.contact}\n• Preferred Time: ${this.leadData.preferredTime}\n\nOur reception team will reach out shortly to lock in your slot.`;
-
-        // Log captured lead to console (In production, a fetch() webhook sends this to Google Sheets/CRM)
-        console.log("✅ New Lead Captured:", {
-          ...this.leadData,
-          timestamp: new Date().toISOString(),
-        });
-
+        if (!userInput) return "Please enter a preferred day and time.";
         this.resetBookingState();
-        return summary;
+        return "Demo complete. No appointment was booked or sent. Refresh to clear this chat.";
 
       default:
         this.resetBookingState();
@@ -120,7 +114,7 @@ export class ChatbotEngine {
       let currentScore = 0;
 
       for (const keyword of topic.keywords) {
-        if (cleanText.includes(keyword)) {
+        if (` ${cleanText} `.includes(` ${keyword} `)) {
           currentScore += 1;
         }
       }
@@ -143,7 +137,7 @@ export class ChatbotEngine {
    * Helper: Checks if user message contains booking keywords
    */
   isBookingIntent(cleanText) {
-    return this.bookingTriggers.some((trigger) => cleanText.includes(trigger));
+    return this.bookingTriggers.some((trigger) => ` ${cleanText} `.includes(` ${trigger} `));
   }
 
   /**
@@ -162,6 +156,6 @@ export class ChatbotEngine {
    */
   resetBookingState() {
     this.state = BOT_STATES.IDLE;
-    this.leadData = { name: "", contact: "", preferredTime: "" };
+    this.leadData = { name: "", contact: "" };
   }
 }
