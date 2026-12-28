@@ -1,281 +1,62 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Apex Dental Care — Fictional clinic demo</title>
-    <meta
-      name="description"
-      content="Comprehensive preventive, cosmetic and emergency dental care on King Fahd Road, Riyadh. Digital imaging, direct insurance billing and same-day emergency triage."
-    />
-    <meta name="theme-color" content="#0A2A28" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/chatbot.css" />
-  </head>
-  <body>
-    <div style="position:fixed;bottom:10px;left:10px;z-index:40;background:#102f38;color:white;font:12px system-ui;padding:7px 12px;border-radius:9px;pointer-events:none">Fictional clinic · Demo only</div>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- Navigation -->
-    <header class="navbar">
-      <a href="#top" class="brand" aria-label="Apex Dental Care, home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="32" height="32" role="presentation">
-            <rect width="32" height="32" rx="9" fill="currentColor" />
-            <path
-              d="M16 7.2c-2.1 0-2.9.9-4.6.9s-2.5-.9-4 1c-1.4 1.8-.9 4.1-.2 6.1.9 2.1 1.5 4.5 2.2 7.3.4 1.3.8 2.2 1.8 2.2 1 0 1.4-1 1.8-2.8l.5-3.2c.2-.7.5-1.2.9-1.2s.7.5.9 1.2l.5 3.2c.4 1.8.8 2.8 1.8 2.8 1 0 1.4-.9 1.8-2.2.7-2.8 1.3-5.2 2.2-7.3.7-2 1.2-4.3-.2-6.1-1.5-1.9-2.3-1-4-1s-2.5-.9-4.6-.9z"
-              fill="#F4E7D2"
-            />
-          </svg>
-        </span>
-        <span class="brand-name">Apex Dental Care</span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="#chatLauncher" data-chat-trigger="What are your office hours?" class="nav-phone">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-            <path
-              d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 1.9z"
-              fill="currentColor"
-            />
-          </svg>
-          <span>Clinic demo</span>
-        </a>
-        <button
-          class="btn btn-primary"
-          data-chat-trigger="I want to book an appointment"
-        >
-          Try booking
-        </button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Dental Care · Riyadh | Interactive demo</title>
+  <meta name="description" content="Explore a fictional dental clinic with a browser-based appointment assistant, sample service fees and weekly hours.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css?v=studio">
+  <link rel="stylesheet" href="css/chatbot.css?v=studio">
+  <link rel="preload" as="image" href="assets/portrait.webp">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#main"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M4 31 15 9Q20 -1 25 9L36 31M10 25Q20 42 30 25"/></svg>Apex Dental</a>
+    <div class="navlinks"><a href="#care">Treatments</a><a href="#visit">Plan a visit</a><a href="#questions">FAQs</a></div>
+    <button class="pill" data-chat-trigger>Ask Apex <span>↗</span></button>
+  </nav>
+  <main id="main">
+    <section class="hero">
+      <div class="intro">
+        <div class="kicker"><i></i> Riyadh · Concept clinic</div>
+        <h1>Good care.<br>Easy <em>smiles.<svg viewBox="0 0 270 33" aria-hidden="true"><path d="M6 9Q116 43 258 6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></em></h1>
+        <p>Explore treatments, check fees and plan your visit in one conversation with our dental assistant.</p>
+        <div class="tools"><button class="pill" data-chat-trigger="I want to book an appointment">Try a booking <span>↗</span></button><a href="#care">See fees ↓</a></div>
+        <small>Interactive demo only. No real appointments.</small>
       </div>
-    </header>
-
-    <main id="main">
-      <!-- Hero -->
-      <section class="hero" id="top">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <p class="hero-badge">
-            <span class="dot" aria-hidden="true"></span>
-            Accepting new patients · Riyadh
-          </p>
-          <h1 class="hero-title">
-            Dentistry that treats you like
-            <em>a person</em>, not a chart.
-          </h1>
-          <p class="hero-lede">
-            Preventive, cosmetic and emergency dental care on King Fahd Road.
-            Digital imaging on site, direct insurance billing, and a team that
-            explains every step before it happens.
-          </p>
-          <div class="hero-actions">
-            <button
-              class="btn btn-primary btn-lg"
-              data-chat-trigger="I want to book an appointment"
-            >
-              Schedule a consultation
-            </button>
-            <button
-              class="btn btn-ghost btn-lg"
-              data-chat-trigger="What are your service prices?"
-            >
-              Ask about pricing
-            </button>
-          </div>
-
-          <ul class="hero-facts">
-            <li>Same-day emergency triage</li>
-            <li>Direct insurance billing</li>
-            <li>Digital X-rays included</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Services -->
-      <section class="section" aria-labelledby="services-heading">
-        <div class="section-head reveal">
-          <p class="eyebrow">What we do</p>
-          <h2 id="services-heading">Three things we take seriously</h2>
-          <p class="section-lede">
-            Every treatment below is handled in-house by the same clinical team,
-            from the first X-ray to the final review.
-          </p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card reveal">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <path
-                  d="M12 3.2 13.9 9l5.8 1.9-5.8 1.9L12 18.6 10.1 12.8 4.3 10.9 10.1 9 12 3.2Z"
-                  fill="currentColor"
-                />
-                <circle
-                  cx="18.5"
-                  cy="18"
-                  r="2.1"
-                  fill="currentColor"
-                  opacity=".55"
-                />
-              </svg>
-            </span>
-            <h3>Cosmetic & whitening</h3>
-            <p>
-              Professional in-office LED whitening and custom aligner plans that
-              restore your natural brightness without weakening enamel.
-            </p>
-          </article>
-
-          <article class="service-card reveal">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <path
-                  d="M12 2.6 4.6 5.5v5.2c0 4.6 3.1 8.9 7.4 10.7 4.3-1.8 7.4-6.1 7.4-10.7V5.5L12 2.6Z"
-                  fill="currentColor"
-                  opacity=".2"
-                />
-                <path
-                  d="M12 2.6 4.6 5.5v5.2c0 4.6 3.1 8.9 7.4 10.7 4.3-1.8 7.4-6.1 7.4-10.7V5.5L12 2.6Z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-                <path
-                  d="m8.6 11.7 2.3 2.3 4.5-4.6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            <h3>Preventive hygiene</h3>
-            <p>
-              Gentle scaling, polishing and high-resolution digital X-rays to
-              catch decay while it is still small, cheap and painless.
-            </p>
-          </article>
-
-          <article class="service-card reveal">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="9"
-                  fill="currentColor"
-                  opacity=".2"
-                />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="9"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-                <path
-                  d="M12 7v5.4l3.4 2"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </span>
-            <h3>24/7 emergency care</h3>
-            <p>
-              Rapid intervention for acute toothache, fractured enamel and
-              knocked-out teeth, with same-day triage during clinic hours.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Visit -->
-      <section class="section section-visit" aria-labelledby="visit-heading">
-        <div class="visit-grid">
-          <div class="reveal">
-            <p class="eyebrow">Planning a visit</p>
-            <h2 id="visit-heading">We are open six days a week</h2>
-            <p class="section-lede">
-              Walk in for emergencies during opening hours, or book ahead for
-              everything else. Reception verifies your insurance network before
-              your appointment, not at the counter.
-            </p>
-
-            <div class="visit-actions">
-              <button
-                class="btn btn-primary"
-                data-chat-trigger="I want to book an appointment"
-              >
-                Book with the assistant
-              </button>
-              <a class="btn btn-ghost" href="#chatLauncher" data-chat-trigger="What are your office hours?"
-                >Check hours</a
-              >
-            </div>
-          </div>
-
-          <div class="hours-card reveal">
-            <h3 class="hours-title">Opening hours</h3>
-            <dl class="hours-list">
-              <div class="hours-row">
-                <dt>Sunday – Thursday</dt>
-                <dd>9:00 AM – 8:00 PM</dd>
-              </div>
-              <div class="hours-row">
-                <dt>Saturday</dt>
-                <dd>10:00 AM – 4:00 PM</dd>
-              </div>
-              <div class="hours-row is-closed">
-                <dt>Friday</dt>
-                <dd>Closed</dd>
-              </div>
-            </dl>
-            <div class="hours-divider"></div>
-            <address class="visit-address">
-              <strong>104 King Fahd Road, Suite 300</strong>
-              <span>Riyadh, Saudi Arabia</span>
-              <span class="visit-meta">Patient parking on site</span>
-            </address>
-          </div>
-        </div>
-      </section>
-
-      <!-- Closing band -->
-      <section class="cta-band">
-        <div class="cta-inner reveal">
-          <h2>Not sure what you need?</h2>
-          <p>
-            Ask the assistant a plain question — prices, hours, insurance, or
-            what happens on your first visit. It answers only from the clinic's
-            own records.
-          </p>
-          <button
-            class="btn btn-light btn-lg"
-            data-chat-trigger="Do you take insurance?"
-          >
-            Open the assistant
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <span class="footer-brand">Apex Dental Care</span>
-        <span class="footer-meta">
-          104 King Fahd Road, Suite 300, Riyadh ·
-          <a href="#chatLauncher" data-chat-trigger="What are your office hours?">Clinic demo</a>
-        </span>
-        <span class="footer-meta footer-copy">© 2026 All rights reserved</span>
+      <figure>
+        <img src="assets/portrait.webp" alt="A woman smiling in warm sunlight" fetchpriority="high" width="1122" height="1402">
+        <div class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circle" d="M60,60m-44,0a44,44 0 1,1 88,0a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circle" textLength="275">APEX DENTAL • RIYADH • APEX DENTAL • RIYADH • </textPath></text></svg><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M4 31 15 9Q20 -1 25 9L36 31M10 25Q20 42 30 25"/></svg></div>
+      </figure>
+    </section>
+    <section id="care" class="pad reveal">
+      <div class="kicker">01 &nbsp; / &nbsp; Treatments</div>
+      <div class="pair"><h2>Care, <em>clearly priced.</em></h2><p>Sample fees in Saudi riyals. Select a treatment for details.</p></div>
+      <div class="rows">
+      <details><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 18Q2 7 11 9Q16 11 21 9Q30 7 26 18L23 27Q21 31 19 26L17 20Q16 18 15 20L13 26Q11 31 9 27Z"/></svg>Checkup & cleaning<span>300 SAR</span></summary><p>Includes a routine examination, cleaning and digital X-rays.</p></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M15 4Q15 16 4 16Q15 16 15 28Q15 16 26 16Q15 16 15 4ZM25 3V10M21.5 6.5H28.5"/></svg>Teeth whitening<span>940 SAR</span></summary><p>One in-clinic whitening session. Ask the assistant to try the booking process.</p></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 14V10Q7 6 11 6H21Q25 6 25 10V14ZM12 17L14 28H18L20 17M10 21L22 19M11 25L21 23"/></svg>Dental implants<span>From 4,500 SAR</span></summary><p>Sample starting fee per tooth. The demo does not assess suitability.</p></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 9Q16 15 28 9V18Q16 28 4 18ZM10 12V21M16 13V23M22 12V21"/></svg>Clear aligners<span>7,500–13,125 SAR</span></summary><p>The sample range covers different treatment plans. An initial consultation is required.</p></details>
       </div>
-    </footer>
+    </section>
+    <section id="visit" class="split reveal">
+      <div><div class="kicker">02 &nbsp; / &nbsp; Visit</div><h2>Find a <em>time.</em></h2>
+      <p>104 King Fahd Road, Suite 300<br>Riyadh · Sample location</p>
+      <button class="pill" data-chat-trigger="I want to book an appointment">Practice booking <span>↗</span></button></div>
+      <div class="hours"><strong>Clinic hours</strong><div>Sunday – Thursday <span>9 am – 8 pm</span></div><div>Friday <span>Closed</span></div><div>Saturday <span>10 am – 4 pm</span></div><small>Riyadh local time · UTC+3</small></div>
+    </section>
+    <section class="pad reveal" id="questions">
+      <div class="kicker">03 &nbsp; / &nbsp; FAQs</div>
+      <div class="pair"><h2>Ask <em>Apex.</em></h2><p>Choose a question to see the assistant in action. The conversation stays in your browser.</p></div>
+      <div class="questions"><button data-chat-trigger="Can I park nearby?">Can I park nearby? <span>↗</span></button><button data-chat-trigger="Do you take insurance?">Do you take insurance? <span>↗</span></button><button data-chat-trigger="Can I reschedule?">Can I reschedule? <span>↗</span></button></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#main"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M4 31 15 9Q20 -1 25 9L36 31M10 25Q20 42 30 25"/></svg>Apex Dental</a><a href="https://abdulrehman-syed.github.io/portfolio/">A demo by Abdulrehman Syed ↗</a><a href="https://github.com/AbdulRehman-Syed/apex-ai-chatbot">Source code ↗</a></footer>
+</div>
 
-    <!-- Chat assistant -->
     <button
       class="chat-launcher"
       id="chatLauncher"
@@ -322,7 +103,7 @@
       role="dialog"
       aria-modal="false"
       aria-labelledby="chatTitle"
-      aria-hidden="true"
+      aria-hidden="true" inert
     >
       <header class="chat-header">
         <span class="chat-avatar" aria-hidden="true">
@@ -367,8 +148,7 @@
         aria-label="Conversation"
       >
         <div class="chat-msg bot">
-          Fictional clinic demo. Use sample details only. Ask me about prices, opening hours,
-          insurance or booking a visit.
+          Welcome to Apex. I can show you sample fees, check hours or walk you through a practice booking. Please use fictional details.
           <div class="chat-chips">
             <button
               class="chip"
@@ -424,6 +204,6 @@
       </form>
     </section>
 
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.js?v=studio"></script>
   </body>
 </html>

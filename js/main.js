@@ -5,8 +5,8 @@
  * and runs the scroll-reveal animation.
  */
 
-import { ChatWidget } from "./chat-widget.js";
-import { ChatbotEngine } from "./chatbot-engine.js";
+import { ChatWidget } from "./chat-widget.js?v=studio";
+import { ChatbotEngine } from "./chatbot-engine.js?v=studio";
 
 function setupChat() {
   const elements = {

@@ -53,6 +53,7 @@ export class ChatWidget {
     this.el.thread.addEventListener("click", (event) => {
       const chip = event.target.closest(".chip");
       if (chip && chip.dataset.query) {
+        if (!this.isBusy && !chip.dataset.sample) this.engine.resetBookingState();
         this.send(chip.dataset.query);
       }
     });
@@ -81,13 +82,15 @@ export class ChatWidget {
 
       this.el.widget.classList.add("is-open");
       this.el.launcher.classList.add("is-open");
+      this.el.widget.inert = false;
       this.el.widget.setAttribute("aria-hidden", "false");
       this.el.launcher.setAttribute("aria-expanded", "true");
     }
 
     this.el.input.focus({ preventScroll: true });
 
-    if (initialMessage) {
+    if (initialMessage && !this.isBusy) {
+      this.engine.resetBookingState();
       this.send(initialMessage);
     }
   }
@@ -98,6 +101,7 @@ export class ChatWidget {
     this.isOpen = false;
     this.el.widget.classList.remove("is-open");
     this.el.launcher.classList.remove("is-open");
+    this.el.widget.inert = true;
     this.el.widget.setAttribute("aria-hidden", "true");
     this.el.launcher.setAttribute("aria-expanded", "false");
 
@@ -116,7 +120,7 @@ export class ChatWidget {
 
   submitInput() {
     const message = this.el.input.value.trim();
-    if (!message) return;
+    if (!message || this.isBusy) return;
 
     this.el.input.value = "";
     this.send(message);
@@ -126,6 +130,7 @@ export class ChatWidget {
   send(text) {
     if (this.isBusy) return;
 
+    this.el.thread.querySelectorAll("[data-sample]").forEach(chip => chip.remove());
     this.isBusy = true;
     this.appendMessage(text, "user");
     this.showTyping();
@@ -136,6 +141,13 @@ export class ChatWidget {
 
       const reply = this.engine.processMessage(text);
       this.appendMessage(reply, "bot");
+      const examples = {
+        COLLECTING_NAME: "Sam Example",
+        COLLECTING_CONTACT: "sam@example.com",
+        COLLECTING_TIME: "Monday at 10 am"
+      };
+      const sample = examples[this.engine.state];
+      if (sample) this.appendChips([{label: "Use " + sample, query: sample, sample: true}, {label: "Cancel", query: "cancel", sample: true}]);
 
       if (reply === CLINIC_KNOWLEDGE_BASE.fallbackResponse) {
         this.appendChips(RECOVERY_CHIPS);
@@ -159,17 +171,18 @@ export class ChatWidget {
     this.scrollToLatest();
   }
 
-  /** @param {{ label: string, query: string }[]} chips */
+  /** @param {{ label: string, query: string, sample?: boolean }[]} chips */
   appendChips(chips) {
     const row = document.createElement("div");
     row.className = "chat-chips";
 
-    for (const { label, query } of chips) {
+    for (const { label, query, sample } of chips) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "chip";
       button.textContent = label;
       button.dataset.query = query;
+      if (sample) button.dataset.sample = "yes";
       row.appendChild(button);
     }
 

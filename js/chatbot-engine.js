@@ -76,7 +76,7 @@ export class ChatbotEngine {
         }
         this.leadData.name = userInput;
         this.state = BOT_STATES.COLLECTING_CONTACT;
-        return `Thanks, ${this.leadData.name}! What is the best phone number or email address to reach you?`;
+        return `Thanks, ${this.leadData.name}! Use the sample email below or enter a fictional phone number or email.`;
 
       case BOT_STATES.COLLECTING_CONTACT:
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userInput);

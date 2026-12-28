@@ -4,7 +4,6 @@
 
 export const CLINIC_KNOWLEDGE_BASE = Object.freeze({
   clinicName: "Apex Dental Care",
-  contactPhone: "+966 11 000 1234",
   address: "104 King Fahd Road, Suite 300, Riyadh",
 
   // Knowledge topics indexed for retrieval
@@ -55,7 +54,7 @@ export const CLINIC_KNOWLEDGE_BASE = Object.freeze({
         "aligner",
       ],
       answer:
-        "Here is our standard pricing:\n- Checkup & Cleaning: $80 (includes full digital X-rays)\n- In-Office Teeth Whitening: $250\n- Dental Implants: From $1,200 per tooth\n- Invisible Aligners: $2,000 - $3,500 (consultation required).",
+        "Sample fees for this demo:\n- Checkup & Cleaning: 300 SAR (includes full digital X-rays)\n- In-Office Teeth Whitening: 940 SAR\n- Dental Implants: From 4,500 SAR per tooth\n- Invisible Aligners: 7,500–13,125 SAR (consultation required).",
     },
     {
       id: "location",
@@ -69,7 +68,7 @@ export const CLINIC_KNOWLEDGE_BASE = Object.freeze({
         "situated",
       ],
       answer:
-        "Apex Dental Care is located at 104 King Fahd Road, Suite 300, Riyadh. Dedicated patient parking is available on-site.",
+        "Our sample clinic address is 104 King Fahd Road, Suite 300, Riyadh. Dedicated patient parking is available on-site.",
     },
     {
       id: "insurance",
